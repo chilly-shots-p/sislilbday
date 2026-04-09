@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mihlali!</title>
+    <style>
+       
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            box-sizing: border-box;
+        }
+        
+        .card {
+            background-color: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: #ff4b82;
+            font-size: 2.8em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #444;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .heart {
+            color: #ff4b82;
+            font-size: 60px;
+            display: inline-block;
+            margin-top: 10px;
+            animation: heartbeat 1.5s infinite; 
+        }
+
+        .video-btn {
+            background-color: #ff4b82;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 75, 130, 0.3);
+            width: 100%; 
+            box-sizing: border-box;
+        }
+
+        .video-btn:hover {
+            background-color: #e03a6a;
+        }
+
+        .video-container {
+            display: none; 
+            margin-top: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        video {
+            width: 100%;
+            display: block; 
+            border-radius: 10px;
+            background-color: #000; 
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        /* phone, cyberd */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px; /* cyberd'vil */
+                width: 90%; /* forMihlali */
+            }
+            
+            h1 {
+                font-size: 2.2em; 
+            }
+
+            p {
+                font-size: 1.05em; 
+            }
+
+            .heart {
+                font-size: 50px; 
+            }
+
+            .video-btn {
+                padding: 12px 15px; 
+                font-size: 1em; /* cyberd'vil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Happy Birthday! 🎉</h1>
+        <h1>Tayi</h1>
+        <p><strong>10/04/2026</strong></p>
+        <p>To the most amazing sister in the world. I hope your special day is as beautiful, bright, and wonderful as you are to me every single day.</p>
+        <p><strong>I love you sis!</strong></p>
+        <p>from: Kamva</p>
+        <div class="heart">❤️</div>
+
+        <br>
+        <button id="playBtn" class="video-btn">For Tayi </button>
+
+        <div id="vidContainer" class="video-container">
+            <video id="bdayVideo" controls>
+                <source src="birthvideo.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const playBtn = document.getElementById('playBtn');
+        const vidContainer = document.getElementById('vidContainer');
+        const bdayVideo = document.getElementById('bdayVideo');
+
+        playBtn.addEventListener('click', function() {
+            if (vidContainer.style.display === 'none' || vidContainer.style.display === '') {
+                vidContainer.style.display = 'block';
+                playBtn.textContent = 'Hide Video';
+                bdayVideo.play(); 
+            } else {
+                vidContainer.style.display = 'none';
+                playBtn.textContent = 'For Tayi ';
+                bdayVideo.pause(); 
+            }
+        });
+    </script>
+</body>
+</html>
